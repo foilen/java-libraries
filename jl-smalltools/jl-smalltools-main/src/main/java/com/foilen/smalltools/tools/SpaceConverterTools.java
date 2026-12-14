@@ -69,6 +69,44 @@ public class SpaceConverterTools {
             main = main / KB;
         }
 
+        return formatWithUnit(main, unit);
+    }
+
+    /**
+     * Convert the value to its biggest IEC binary unit with 2 decimals. (e.g: 126976 will become 124KiB ; 1258291 will become 1.2MiB)
+     *
+     * @param bytes the amount of bytes
+     * @return the value with its unit
+     */
+    static public String convertToBiggestIBUnit(Long bytes) {
+        if (bytes == null) {
+            return null;
+        }
+
+        String unit = "B";
+        double main = bytes;
+
+        if (bytes >= TIB) {
+            unit = "TiB";
+            main = main / TIB;
+        } else if (bytes >= GIB) {
+            unit = "GiB";
+            main = main / GIB;
+        } else if (bytes >= MIB) {
+            unit = "MiB";
+            main = main / MIB;
+        } else if (bytes >= KIB) {
+            unit = "KiB";
+            main = main / KIB;
+        }
+
+        return formatWithUnit(main, unit);
+    }
+
+    /**
+     * Round to 2 decimals, remove trailing zeros and append the unit.
+     */
+    static private String formatWithUnit(double main, String unit) {
         main *= 100;
         main = Math.round(main) / 100.0;
 
