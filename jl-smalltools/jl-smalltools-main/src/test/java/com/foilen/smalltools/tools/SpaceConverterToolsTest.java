@@ -153,4 +153,56 @@ public class SpaceConverterToolsTest {
         Assertions.assertEquals("8.01T", SpaceConverterTools.convertToBiggestBUnit(8010000000000L));
     }
 
+    @Test
+    public void testConvertToBiggestIBUnit_Null() {
+        Assertions.assertNull(SpaceConverterTools.convertToBiggestIBUnit(null));
+    }
+
+    @Test
+    public void testConvertToBiggestIBUnit_Exact() {
+        Assertions.assertEquals("0B", SpaceConverterTools.convertToBiggestIBUnit(0L));
+        Assertions.assertEquals("1B", SpaceConverterTools.convertToBiggestIBUnit(1L));
+        Assertions.assertEquals("1KiB", SpaceConverterTools.convertToBiggestIBUnit(1024L));
+        Assertions.assertEquals("1MiB", SpaceConverterTools.convertToBiggestIBUnit(1048576L));
+        Assertions.assertEquals("1GiB", SpaceConverterTools.convertToBiggestIBUnit(1073741824L));
+        Assertions.assertEquals("1TiB", SpaceConverterTools.convertToBiggestIBUnit(1099511627776L));
+    }
+
+    @Test
+    public void testConvertToBiggestIBUnit_NoDecimal() {
+        Assertions.assertEquals("85B", SpaceConverterTools.convertToBiggestIBUnit(85L));
+        Assertions.assertEquals("85KiB", SpaceConverterTools.convertToBiggestIBUnit(87040L));
+        Assertions.assertEquals("85MiB", SpaceConverterTools.convertToBiggestIBUnit(89128960L));
+        Assertions.assertEquals("85GiB", SpaceConverterTools.convertToBiggestIBUnit(91268055040L));
+        Assertions.assertEquals("85TiB", SpaceConverterTools.convertToBiggestIBUnit(93458488360960L));
+    }
+
+    @Test
+    public void testConvertToBiggestIBUnit_OneDecimal() {
+        Assertions.assertEquals("8.5KiB", SpaceConverterTools.convertToBiggestIBUnit(8704L));
+        Assertions.assertEquals("8.5GiB", SpaceConverterTools.convertToBiggestIBUnit(9126805504L));
+        Assertions.assertEquals("8.5TiB", SpaceConverterTools.convertToBiggestIBUnit(9345848836096L));
+    }
+
+    @Test
+    public void testConvertToBiggestIBUnit_TwoDecimal() {
+        Assertions.assertEquals("8.51KiB", SpaceConverterTools.convertToBiggestIBUnit(8714L));
+        Assertions.assertEquals("8.51GiB", SpaceConverterTools.convertToBiggestIBUnit(9137542922L));
+        Assertions.assertEquals("8.51TiB", SpaceConverterTools.convertToBiggestIBUnit(9360624345702L));
+    }
+
+    @Test
+    public void testConvertToBiggestIBUnit_TwoDecimal_Bigger() {
+        Assertions.assertEquals("8.52KiB", SpaceConverterTools.convertToBiggestIBUnit(8724L));
+        Assertions.assertEquals("8.52GiB", SpaceConverterTools.convertToBiggestIBUnit(9148273270L));
+        Assertions.assertEquals("8.52TiB", SpaceConverterTools.convertToBiggestIBUnit(9371312781414L));
+    }
+
+    @Test
+    public void testConvertToBiggestIBUnit_TwoDecimal_With_0() {
+        Assertions.assertEquals("8.01KiB", SpaceConverterTools.convertToBiggestIBUnit(8202L));
+        Assertions.assertEquals("8.01GiB", SpaceConverterTools.convertToBiggestIBUnit(8603362509L));
+        Assertions.assertEquals("8.01TiB", SpaceConverterTools.convertToBiggestIBUnit(8806436560179L));
+    }
+
 }
